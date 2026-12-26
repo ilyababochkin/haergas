@@ -41,10 +41,10 @@ const Calculator = () => {
       else if (distance > 60) pricePerLiter = 43;
       total = volume * pricePerLiter;
     } else if (serviceType === 'Аварийный выезд') {
-      let base = volume >= 11000 ? 25500 : volume >= 7600 ? 24500 : 22500;
+      const base = volume >= 11000 ? 25500 : volume >= 7600 ? 24500 : 22500;
       total = base + transportCost;
     } else if (serviceType === 'Плановое ТО') {
-      let base = volume >= 11000 ? 18500 : volume >= 7600 ? 17500 : 15500;
+      const base = volume >= 11000 ? 18500 : volume >= 7600 ? 17500 : 15500;
       total = base + transportCost;
     } else {
       total = 5000 + transportCost;
@@ -99,147 +99,169 @@ const Calculator = () => {
   };
 
   return (
-    <section id="calculator" className="bg-[#F4F8FC] pb-20 md:pb-28 px-4">
-      <div className="max-w-3xl mx-auto bg-white text-[#0B1221] p-6 md:p-10 rounded-3xl shadow-xl shadow-slate-900/5 border border-slate-200/80">
+    <section id="calculator" className="bg-[#0E1B16] text-white py-16 md:py-24 px-4">
+      <div className="max-w-6xl mx-auto grid lg:grid-cols-12 gap-10 items-start">
         
-        <h2 className="text-3xl md:text-4xl font-black mb-8 uppercase text-center leading-tight">
-          Рассчитайте <span className="text-[#0EA5E9]">стоимость</span>
-        </h2>
+        {/* Левая колонка с ценой */}
+        <div className="lg:col-span-5">
+          <span className="text-xs font-black uppercase tracking-widest text-[#FF5722]">Онлайн-расчёт</span>
+          <h2 className="text-3xl md:text-5xl font-black uppercase leading-tight mt-2 mb-6">
+            Рассчитайте <br /> стоимость
+          </h2>
+          <p className="text-white/70 mb-8">
+            Выберите услугу, расстояние от МКАД и объём газгольдера — калькулятор покажет ориентировочную стоимость.
+          </p>
 
-        {isSuccess ? (
-          <div className="text-center py-10">
-            <div className="w-16 h-16 mx-auto rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center text-3xl font-black mb-4">✓</div>
-            <h3 className="text-2xl font-black mb-2">Заявка отправлена!</h3>
-            <p className="text-slate-600">Мы свяжемся с вами для уточнения деталей.</p>
-            <button onClick={() => window.location.reload()} className="mt-6 bg-[#0B1221] text-white px-6 py-2.5 rounded-xl font-bold hover:bg-[#0EA5E9] transition">
-              Новый расчет
-            </button>
+          <div className="bg-[#162922] border-2 border-[#FF5722] p-6">
+            <div className="text-xs font-bold uppercase tracking-wider text-white/60 mb-1">
+              Примерная стоимость
+            </div>
+            <div className="text-4xl md:text-5xl font-black text-[#FF5722]">
+              {price.toLocaleString('ru-RU')} ₽
+            </div>
+            <div className="text-xs text-white/50 mt-2">
+              * Точная цена зависит от состояния оборудования
+            </div>
           </div>
-        ) : (
-          <form onSubmit={handleSubmit} className="space-y-8">
-            
-            {/* Тип услуги */}
-            <div>
-              <label className="block font-black mb-3 uppercase text-xs tracking-wider text-slate-500">Тип услуги</label>
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                {serviceOptions.map(option => (
-                  <label
-                    key={option}
-                    className={`flex items-center gap-3 p-3.5 rounded-xl border-2 cursor-pointer transition-all ${
-                      serviceType === option
-                        ? 'border-[#0EA5E9] bg-sky-50 text-[#0B1221]'
-                        : 'border-slate-200 hover:border-slate-300'
-                    }`}
-                  >
-                    <input
-                      type="radio"
-                      name="service"
-                      value={option}
-                      checked={serviceType === option}
-                      onChange={(e) => setServiceType(e.target.value)}
-                      className="w-4 h-4 accent-[#0EA5E9]"
-                    />
-                    <span className="text-sm font-bold leading-snug">{option}</span>
-                  </label>
-                ))}
-              </div>
-            </div>
+        </div>
 
-            {/* Расстояние */}
-            <div className="pt-4 border-t border-slate-100">
-              <label className="block font-black mb-2 uppercase text-xs tracking-wider text-slate-500 flex justify-between items-center">
-                <span>Расстояние от МКАД</span>
-                <span className="text-[#0EA5E9] text-lg font-black">{distance} км</span>
-              </label>
-              <input
-                type="range"
-                min="0"
-                max="300"
-                value={distance}
-                onChange={(e) => setDistance(Number(e.target.value))}
-                className="w-full cursor-pointer accent-[#0EA5E9]"
-              />
-              <div className="flex justify-between text-xs font-bold text-slate-400 mt-1">
-                <span>0 км</span>
-                <span>300 км</span>
-              </div>
+        {/* Правая колонка с формой */}
+        <div className="lg:col-span-7 bg-[#F4F1EA] text-[#0E1B16] p-6 md:p-8 border-2 border-white">
+          {isSuccess ? (
+            <div className="text-center py-12">
+              <div className="text-5xl font-black text-[#FF5722] mb-4">✓</div>
+              <h3 className="text-2xl font-black uppercase mb-2">Заявка отправлена!</h3>
+              <p className="text-[#0E1B16]/70">Мы свяжемся с вами для уточнения деталей.</p>
+              <button
+                onClick={() => window.location.reload()}
+                className="mt-6 bg-[#0E1B16] text-white px-6 py-3 font-black uppercase text-sm hover:bg-[#FF5722] transition"
+              >
+                Новый расчёт
+              </button>
             </div>
-
-            {/* Объем */}
-            <div className="pt-4 border-t border-slate-100">
-              <label className="block font-black mb-2 uppercase text-xs tracking-wider text-slate-500 flex justify-between items-center">
-                <span>Объём газгольдера</span>
-                <span className="text-[#0EA5E9] text-lg font-black">{volume} л</span>
-              </label>
-              <input
-                type="range"
-                min="1500"
-                max="12000"
-                step="100"
-                value={volume}
-                onChange={(e) => setVolume(Number(e.target.value))}
-                className="w-full cursor-pointer accent-[#0EA5E9]"
-              />
-              <div className="flex justify-between text-xs font-bold text-slate-400 mt-1">
-                <span>1500 л</span>
-                <span>12000 л</span>
-              </div>
-            </div>
-
-            {/* Стоимость */}
-            <div className="bg-gradient-to-r from-[#0B1221] to-[#1E293B] text-white p-6 rounded-2xl">
-              <p className="text-xs font-bold uppercase tracking-wider text-slate-400 mb-1">Примерная стоимость:</p>
-              <p className="text-3xl md:text-4xl font-black text-sky-400">{price.toLocaleString('ru-RU')} ₽</p>
-              <p className="text-xs text-slate-400 mt-2">* Точная цена зависит от состояния оборудования</p>
-            </div>
-
-            {/* Контакты */}
-            <div className="space-y-5 pt-4 border-t border-slate-100">
+          ) : (
+            <form onSubmit={handleSubmit} className="space-y-6">
+              
+              {/* Услуга */}
               <div>
-                <label className="block font-black mb-1.5 uppercase text-xs tracking-wider text-slate-500">Ваше имя</label>
-                <input
-                  type="text"
-                  value={name}
-                  onChange={(e) => setName(e.target.value)}
-                  required
-                  className="w-full border-b-2 border-slate-200 py-2 text-lg font-bold focus:outline-none focus:border-[#0EA5E9] bg-transparent"
-                />
+                <label className="block font-black uppercase text-xs tracking-wider mb-2">
+                  1. Тип услуги
+                </label>
+                <div className="grid sm:grid-cols-2 gap-2">
+                  {serviceOptions.map(option => (
+                    <label
+                      key={option}
+                      className={`flex items-center gap-2 p-3 border-2 cursor-pointer text-sm font-bold transition ${
+                        serviceType === option
+                          ? 'border-[#FF5722] bg-[#FF5722]/10'
+                          : 'border-[#0E1B16]/20 hover:border-[#0E1B16]'
+                      }`}
+                    >
+                      <input
+                        type="radio"
+                        name="service"
+                        value={option}
+                        checked={serviceType === option}
+                        onChange={(e) => setServiceType(e.target.value)}
+                        className="accent-[#FF5722]"
+                      />
+                      {option}
+                    </label>
+                  ))}
+                </div>
               </div>
+
+              {/* Расстояние */}
               <div>
-                <label className="block font-black mb-1.5 uppercase text-xs tracking-wider text-slate-500">Ваш телефон</label>
+                <label className="flex justify-between font-black uppercase text-xs tracking-wider mb-2">
+                  <span>2. Расстояние от МКАД</span>
+                  <span className="text-[#FF5722] text-base">{distance} км</span>
+                </label>
                 <input
-                  type="tel"
-                  value={phone}
-                  onChange={handlePhoneChange}
-                  required
-                  className="w-full border-b-2 border-slate-200 py-2 text-lg font-bold focus:outline-none focus:border-[#0EA5E9] bg-transparent"
+                  type="range"
+                  min="0"
+                  max="300"
+                  value={distance}
+                  onChange={(e) => setDistance(Number(e.target.value))}
+                  className="w-full accent-[#FF5722] cursor-pointer"
                 />
+                <div className="flex justify-between text-xs font-bold text-[#0E1B16]/50">
+                  <span>0 км</span>
+                  <span>300 км</span>
+                </div>
               </div>
+
+              {/* Объем */}
+              <div>
+                <label className="flex justify-between font-black uppercase text-xs tracking-wider mb-2">
+                  <span>3. Объём газгольдера</span>
+                  <span className="text-[#FF5722] text-base">{volume} л</span>
+                </label>
+                <input
+                  type="range"
+                  min="1500"
+                  max="12000"
+                  step="100"
+                  value={volume}
+                  onChange={(e) => setVolume(Number(e.target.value))}
+                  className="w-full accent-[#FF5722] cursor-pointer"
+                />
+                <div className="flex justify-between text-xs font-bold text-[#0E1B16]/50">
+                  <span>1500 л</span>
+                  <span>12000 л</span>
+                </div>
+              </div>
+
+              {/* Контакты */}
+              <div className="grid sm:grid-cols-2 gap-4 pt-2">
+                <div>
+                  <label className="block font-black uppercase text-xs tracking-wider mb-1">Ваше имя</label>
+                  <input
+                    type="text"
+                    value={name}
+                    onChange={(e) => setName(e.target.value)}
+                    required
+                    className="w-full border-b-2 border-[#0E1B16] bg-transparent py-2 font-bold focus:outline-none focus:border-[#FF5722]"
+                  />
+                </div>
+                <div>
+                  <label className="block font-black uppercase text-xs tracking-wider mb-1">Ваш телефон</label>
+                  <input
+                    type="tel"
+                    value={phone}
+                    onChange={handlePhoneChange}
+                    required
+                    className="w-full border-b-2 border-[#0E1B16] bg-transparent py-2 font-bold focus:outline-none focus:border-[#FF5722]"
+                  />
+                </div>
+              </div>
+
               <div className="flex items-start gap-3">
                 <input
                   type="checkbox"
                   checked={isAgreed}
                   onChange={() => setIsAgreed(!isAgreed)}
                   required
-                  className="mt-1 w-5 h-5 accent-[#0EA5E9]"
+                  className="mt-1 w-5 h-5 accent-[#FF5722]"
                 />
-                <p className="text-xs text-slate-500 font-medium">
+                <p className="text-xs text-[#0E1B16]/70 font-medium">
                   Нажимая на кнопку, вы даете согласие на обработку персональных данных
                 </p>
               </div>
-            </div>
 
-            {errorMsg && <div className="text-red-500 font-bold text-sm">{errorMsg}</div>}
+              {errorMsg && <div className="text-red-600 font-bold text-sm">{errorMsg}</div>}
 
-            <button
-              type="submit"
-              disabled={isSending}
-              className="w-full bg-gradient-to-r from-[#0EA5E9] to-[#2563EB] text-white py-4 rounded-xl font-black uppercase tracking-wider text-base hover:opacity-95 transition shadow-lg shadow-sky-500/25"
-            >
-              {isSending ? 'Отправка...' : 'Отправить заявку'}
-            </button>
-          </form>
-        )}
+              <button
+                type="submit"
+                disabled={isSending}
+                className="w-full bg-[#FF5722] hover:bg-[#E64A19] text-white py-4 font-black uppercase tracking-wider text-base border-2 border-[#0E1B16] shadow-[4px_4px_0_0_#0E1B16] transition"
+              >
+                {isSending ? 'Отправка...' : 'Отправить заявку'}
+              </button>
+            </form>
+          )}
+        </div>
+
       </div>
     </section>
   );
