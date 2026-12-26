@@ -99,42 +99,42 @@ const Calculator = () => {
   };
 
   return (
-    <section id="calculator" className="bg-[#0E1B16] text-white py-16 md:py-24 px-4">
-      <div className="max-w-6xl mx-auto grid lg:grid-cols-12 gap-10 items-start">
+    <section id="calculator" className="py-16 md:py-24 px-4 bg-[#0C1210] text-white">
+      <div className="max-w-6xl mx-auto grid lg:grid-cols-12 gap-8 items-start">
         
-        {/* Левая колонка с ценой */}
+        {/* Левая колонка: крупная цена и описание */}
         <div className="lg:col-span-5">
-          <span className="text-xs font-black uppercase tracking-widest text-[#FF5722]">Онлайн-расчёт</span>
-          <h2 className="text-3xl md:text-5xl font-black uppercase leading-tight mt-2 mb-6">
-            Рассчитайте <br /> стоимость
+          <span className="text-xs font-black uppercase tracking-widest text-[#4ADE80]">Instant Estimate</span>
+          <h2 className="text-3xl md:text-5xl font-black tracking-tight mt-2 mb-5 leading-tight">
+            Узнайте стоимость <br /> за 10 секунд
           </h2>
-          <p className="text-white/70 mb-8">
-            Выберите услугу, расстояние от МКАД и объём газгольдера — калькулятор покажет ориентировочную стоимость.
+          <p className="text-white/60 text-base md:text-lg mb-8">
+            Настройте параметры — стоимость пересчитается мгновенно.
           </p>
 
-          <div className="bg-[#162922] border-2 border-[#FF5722] p-6">
-            <div className="text-xs font-bold uppercase tracking-wider text-white/60 mb-1">
-              Примерная стоимость
+          <div className="bg-gradient-to-br from-[#16231E] to-[#0C1210] border border-[#22C55E]/30 rounded-[1.75rem] p-7">
+            <div className="text-xs font-bold uppercase tracking-widest text-white/50 mb-1">
+              Ориентировочно
             </div>
-            <div className="text-4xl md:text-5xl font-black text-[#FF5722]">
+            <div className="text-4xl md:text-5xl font-black text-[#4ADE80] mb-2">
               {price.toLocaleString('ru-RU')} ₽
             </div>
-            <div className="text-xs text-white/50 mt-2">
-              * Точная цена зависит от состояния оборудования
-            </div>
+            <p className="text-xs text-white/40">
+              * Точная стоимость зависит от состояния оборудования
+            </p>
           </div>
         </div>
 
-        {/* Правая колонка с формой */}
-        <div className="lg:col-span-7 bg-[#F4F1EA] text-[#0E1B16] p-6 md:p-8 border-2 border-white">
+        {/* Правая колонка: форма */}
+        <div className="lg:col-span-7 bg-[#F7F6F2] text-[#0C1210] rounded-[2rem] p-6 md:p-10">
           {isSuccess ? (
-            <div className="text-center py-12">
-              <div className="text-5xl font-black text-[#FF5722] mb-4">✓</div>
-              <h3 className="text-2xl font-black uppercase mb-2">Заявка отправлена!</h3>
-              <p className="text-[#0E1B16]/70">Мы свяжемся с вами для уточнения деталей.</p>
+            <div className="text-center py-10">
+              <div className="w-14 h-14 mx-auto rounded-full bg-[#22C55E]/20 text-[#16A34A] flex items-center justify-center text-2xl font-black mb-4">✓</div>
+              <h3 className="text-2xl font-black mb-2">Заявка отправлена!</h3>
+              <p className="text-black/60">Мы свяжемся с вами в ближайшее время.</p>
               <button
                 onClick={() => window.location.reload()}
-                className="mt-6 bg-[#0E1B16] text-white px-6 py-3 font-black uppercase text-sm hover:bg-[#FF5722] transition"
+                className="mt-6 bg-[#0C1210] text-white px-6 py-3 rounded-xl font-bold text-sm hover:bg-[#22C55E] hover:text-[#0C1210] transition"
               >
                 Новый расчёт
               </button>
@@ -144,48 +144,42 @@ const Calculator = () => {
               
               {/* Услуга */}
               <div>
-                <label className="block font-black uppercase text-xs tracking-wider mb-2">
+                <label className="block font-black text-xs uppercase tracking-wider text-black/50 mb-2">
                   1. Тип услуги
                 </label>
                 <div className="grid sm:grid-cols-2 gap-2">
                   {serviceOptions.map(option => (
-                    <label
+                    <button
+                      type="button"
                       key={option}
-                      className={`flex items-center gap-2 p-3 border-2 cursor-pointer text-sm font-bold transition ${
+                      onClick={() => setServiceType(option)}
+                      className={`text-left px-4 py-3 rounded-xl text-sm font-bold border transition ${
                         serviceType === option
-                          ? 'border-[#FF5722] bg-[#FF5722]/10'
-                          : 'border-[#0E1B16]/20 hover:border-[#0E1B16]'
+                          ? 'bg-[#0C1210] text-white border-[#0C1210]'
+                          : 'bg-white text-[#0C1210] border-black/10 hover:border-black/30'
                       }`}
                     >
-                      <input
-                        type="radio"
-                        name="service"
-                        value={option}
-                        checked={serviceType === option}
-                        onChange={(e) => setServiceType(e.target.value)}
-                        className="accent-[#FF5722]"
-                      />
                       {option}
-                    </label>
+                    </button>
                   ))}
                 </div>
               </div>
 
               {/* Расстояние */}
               <div>
-                <label className="flex justify-between font-black uppercase text-xs tracking-wider mb-2">
+                <div className="flex justify-between font-black text-xs uppercase tracking-wider text-black/50 mb-2">
                   <span>2. Расстояние от МКАД</span>
-                  <span className="text-[#FF5722] text-base">{distance} км</span>
-                </label>
+                  <span className="text-[#16A34A] text-base">{distance} км</span>
+                </div>
                 <input
                   type="range"
                   min="0"
                   max="300"
                   value={distance}
                   onChange={(e) => setDistance(Number(e.target.value))}
-                  className="w-full accent-[#FF5722] cursor-pointer"
+                  className="w-full accent-[#22C55E] cursor-pointer"
                 />
-                <div className="flex justify-between text-xs font-bold text-[#0E1B16]/50">
+                <div className="flex justify-between text-xs font-bold text-black/40">
                   <span>0 км</span>
                   <span>300 км</span>
                 </div>
@@ -193,10 +187,10 @@ const Calculator = () => {
 
               {/* Объем */}
               <div>
-                <label className="flex justify-between font-black uppercase text-xs tracking-wider mb-2">
+                <div className="flex justify-between font-black text-xs uppercase tracking-wider text-black/50 mb-2">
                   <span>3. Объём газгольдера</span>
-                  <span className="text-[#FF5722] text-base">{volume} л</span>
-                </label>
+                  <span className="text-[#16A34A] text-base">{volume} л</span>
+                </div>
                 <input
                   type="range"
                   min="1500"
@@ -204,9 +198,9 @@ const Calculator = () => {
                   step="100"
                   value={volume}
                   onChange={(e) => setVolume(Number(e.target.value))}
-                  className="w-full accent-[#FF5722] cursor-pointer"
+                  className="w-full accent-[#22C55E] cursor-pointer"
                 />
-                <div className="flex justify-between text-xs font-bold text-[#0E1B16]/50">
+                <div className="flex justify-between text-xs font-bold text-black/40">
                   <span>1500 л</span>
                   <span>12000 л</span>
                 </div>
@@ -215,23 +209,23 @@ const Calculator = () => {
               {/* Контакты */}
               <div className="grid sm:grid-cols-2 gap-4 pt-2">
                 <div>
-                  <label className="block font-black uppercase text-xs tracking-wider mb-1">Ваше имя</label>
+                  <label className="block font-black text-xs uppercase tracking-wider text-black/50 mb-1">Ваше имя</label>
                   <input
                     type="text"
                     value={name}
                     onChange={(e) => setName(e.target.value)}
                     required
-                    className="w-full border-b-2 border-[#0E1B16] bg-transparent py-2 font-bold focus:outline-none focus:border-[#FF5722]"
+                    className="w-full bg-white border border-black/10 rounded-xl px-4 py-3 font-bold focus:outline-none focus:border-[#22C55E]"
                   />
                 </div>
                 <div>
-                  <label className="block font-black uppercase text-xs tracking-wider mb-1">Ваш телефон</label>
+                  <label className="block font-black text-xs uppercase tracking-wider text-black/50 mb-1">Ваш телефон</label>
                   <input
                     type="tel"
                     value={phone}
                     onChange={handlePhoneChange}
                     required
-                    className="w-full border-b-2 border-[#0E1B16] bg-transparent py-2 font-bold focus:outline-none focus:border-[#FF5722]"
+                    className="w-full bg-white border border-black/10 rounded-xl px-4 py-3 font-bold focus:outline-none focus:border-[#22C55E]"
                   />
                 </div>
               </div>
@@ -242,9 +236,9 @@ const Calculator = () => {
                   checked={isAgreed}
                   onChange={() => setIsAgreed(!isAgreed)}
                   required
-                  className="mt-1 w-5 h-5 accent-[#FF5722]"
+                  className="mt-1 w-5 h-5 accent-[#22C55E]"
                 />
-                <p className="text-xs text-[#0E1B16]/70 font-medium">
+                <p className="text-xs text-black/55 font-medium">
                   Нажимая на кнопку, вы даете согласие на обработку персональных данных
                 </p>
               </div>
@@ -254,7 +248,7 @@ const Calculator = () => {
               <button
                 type="submit"
                 disabled={isSending}
-                className="w-full bg-[#FF5722] hover:bg-[#E64A19] text-white py-4 font-black uppercase tracking-wider text-base border-2 border-[#0E1B16] shadow-[4px_4px_0_0_#0E1B16] transition"
+                className="w-full bg-[#22C55E] hover:bg-[#16A34A] text-[#0C1210] py-4 rounded-2xl font-black uppercase tracking-wider text-base transition shadow-lg shadow-emerald-500/20"
               >
                 {isSending ? 'Отправка...' : 'Отправить заявку'}
               </button>
