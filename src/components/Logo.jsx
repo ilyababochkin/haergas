@@ -1,16 +1,16 @@
+import { Link } from 'react-router-dom';
+
 const Logo = ({ dark = false }) => {
   return (
-    <div 
-      className={`flex items-center select-none ${
-        dark ? 'bg-white px-3 py-2 rounded-xl shadow-md' : ''
-      }`}
-    >
+    <Link to="/" className="inline-flex items-center select-none">
       <img
         src="/logo.jpg"
-        alt="ХаерГаз"
-        className="h-10 md:h-12 w-auto object-contain"
+        alt="ХаёрГаз"
+        className={`h-10 md:h-12 w-auto object-contain ${
+          dark ? 'bg-white px-3 py-1.5 rounded-xl' : ''
+        }`}
       />
-    </div>
+    </Link>
   );
 };
 
